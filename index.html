@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>واو كافيه وسناك • WAW Café & Snack | أولاد تايمة</title>
+<style>
+  :root {
+    --primary: #c8102e;
+    --primary-dark: #9b0b22;
+    --accent: #f59e0b;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --wa: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 86px; }
+  .top-promo { background: #111827; color: #fff; text-align: center; font-size: 12px; padding: 6px 10px; font-weight: 600; }
+  .top-promo span { color: var(--accent); }
+  header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .header-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; gap: 8px; max-width: 1100px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .logo-badge { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-info h1 { font-size: 15px; font-weight: 800; line-height: 1.2; }
+  .brand-info p { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .dot-live { width: 7px; height: 7px; background: #16a34a; border-radius: 50%; display: inline-block; }
+  .header-actions { display: flex; gap: 6px; align-items: center; }
+  .btn-pill { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+  .btn-video { background: #fef2f2; color: var(--primary); border-color: #fecaca; }
+  .search-wrap { padding: 0 12px 10px; max-width: 1100px; margin: 0 auto; }
+  .search-input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #f9fafb; outline: none; }
+  .search-input:focus { border-color: var(--primary); background: #fff; }
+  .cats-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: var(--card); border-bottom: 1px solid var(--border); scrollbar-width: none; max-width: 1100px; margin: 0 auto; }
+  .cats-bar::-webkit-scrollbar { display: none; }
+  .cat-btn { white-space: nowrap; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: #f9fafb; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text); }
+  .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .order-mode-box { max-width: 1100px; margin: 8px auto 0; padding: 0 10px; }
+  .mode-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mode-select, .mode-input { width: 100%; padding: 7px 8px; border: 1px solid var(--border); border-radius: 7px; font-size: 12px; background: #f9fafb; }
+  .grid-container { max-width: 1100px; margin: 8px auto; padding: 0 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 768px) { .grid-container { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+  .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .img-box { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #e5e7eb; overflow: hidden; cursor: pointer; }
+  .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
+  .img-box:hover img { transform: scale(1.04); }
+  .badge-tag { position: absolute; top: 6px; right: 6px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+  [dir="ltr"] .badge-tag { right: auto; left: 6px; }
+  .card-body { padding: 8px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .prod-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; line-height: 1.25; }
+  .prod-desc { font-size: 11px; color: var(--muted); line-height: 1.3; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; pt: 4px; border-top: 1px dashed var(--border); padding-top: 6px; }
+  .price { font-size: 14px; font-weight: 900; color: var(--primary); }
+  .qty-ctrl { display: flex; align-items: center; gap: 6px; background: #f3f4f6; border-radius: 7px; padding: 2px; }
+  .qty-btn { width: 24px; height: 24px; border: none; border-radius: 5px; background: #fff; font-weight: 900; font-size: 14px; cursor: pointer; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+  .qty-btn.plus { background: var(--primary); color: #fff; }
+  .qty-val { font-size: 12px; font-weight: 800; min-width: 14px; text-align: center; }
+  .info-strip { max-width: 1100px; margin: 10px auto; padding: 0 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .info-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 11px; }
+  .info-box strong { display: block; font-size: 12px; margin-bottom: 3px; color: var(--text); }
+  .info-box a { color: var(--primary); font-weight: 700; text-decoration: none; }
+  footer { background: #111827; color: #d1d5db; text-align: center; padding: 14px 10px; font-size: 11px; margin-top: 14px; }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  .bottom-cart { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; z-index: 50; box-shadow: 0 -4px 12px rgba(0,0,0,0.15); }
+  .cart-summary { display: flex; flex-direction: column; }
+  .cart-count { font-size: 11px; color: #9ca3af; }
+  .cart-total { font-size: 16px; font-weight: 900; color: var(--accent); }
+  .btn-wa-order { background: var(--wa); color: #fff; border: none; padding: 10px 16px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; overflow: hidden; text-align: center; position: relative; }
+  .modal-close { position: absolute; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; border: none; font-size: 16px; cursor: pointer; z-index: 10; }
+  .video-frame { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; background: #000; }
+  .qr-box { padding: 24px 16px; }
+  .qr-box img { width: 190px; height: 190px; margin: 12px auto; display: block; border: 1px solid var(--border); padding: 6px; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="top-promo" id="promoBar">🛵 توصيل سريع لأحياء أولاد تايمة مجاناً ابتداءً من <span>50 DH</span> • طازج وساخن</div>
+
+<header>
+  <div class="header-row">
+    <div class="brand">
+      <div class="logo-badge">WAW</div>
+      <div class="brand-info">
+        <h1 id="shopName">واو كافيه وسناك</h1>
+        <p><span class="dot-live"></span> <span id="shopSub">شارع محمد الخامس • أولاد تايمة</span></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-pill btn-video" onclick="openVideo()">▶ <span id="vidBtnTxt">فيديو</span></button>
+      <button class="btn-pill" onclick="openQR()">QR</button>
+      <button class="btn-pill" onclick="toggleLang()" id="langBtn">FR</button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="ابحث في المنيو: طاكوس، بيتزا، برجر، عصير..." oninput="renderProducts()">
+  </div>
+</header>
+
+<div class="cats-bar" id="catsBar">
+  <button class="cat-btn active" data-cat="all" onclick="setCat('all', this)">الكل (8)</button>
+  <button class="cat-btn" data-cat="tacos" onclick="setCat('tacos', this)">🌯 طاكوس</button>
+  <button class="cat-btn" data-cat="pizza" onclick="setCat('pizza', this)">🍕 بيتزا</button>
+  <button class="cat-btn" data-cat="burger" onclick="setCat('burger', this)">🍔 برجر وبانيني</button>
+  <button class="cat-btn" data-cat="drinks" onclick="setCat('drinks', this)">🍹 عصائر وقهوة</button>
+</div>
+
+<div class="order-mode-box">
+  <div class="mode-card">
+    <select class="mode-select" id="orderType">
+      <option value="livraison">🛵 توصيل للمنزل</option>
+      <option value="table">🍽️ طلب من الطاولة (QR)</option>
+      <option value="emporter">🛍️ استلام من المحل</option>
+    </select>
+    <input type="text" class="mode-input" id="orderDetail" placeholder="الحي / العنوان أو رقم الطاولة">
+  </div>
+</div>
+
+<main class="grid-container" id="productsGrid"></main>
+
+<section class="info-strip">
+  <div class="info-box">
+    <strong id="hoursTitle">🕒 أوقات الخدمة</strong>
+    <span id="hoursVal">يومياً: 11:00 صباحاً إلى 01:00 ليلاً</span>
+  </div>
+  <div class="info-box">
+    <strong id="gpsTitle">📍 موقع المقهى GPS</strong>
+    <a href="https://maps.google.com/?q=Oulad+Teima" target="_blank" id="gpsLink">افتح الخريطة للوصول ↗</a>
+  </div>
+</section>
+
+<footer>
+  <div style="font-weight:800; color:#fff; margin-bottom:4px;">واو كافيه وسناك • أولاد تايمة</div>
+  <div>TiqaPro Digital • المعقول ديجيتال | <a href="https://tiqapro.com" target="_blank">tiqapro.com</a> | +212 600 044 893</div>
+</footer>
+
+<div class="bottom-cart">
+  <div class="cart-summary">
+    <span class="cart-count" id="cartStatus">السلة فارغة • أضف وجباتك</span>
+    <span class="cart-total" id="cartTotal">0 DH</span>
+  </div>
+  <button class="btn-wa-order" onclick="sendWhatsApp()">
+    <span id="waBtnTxt">أرسل الطلب واتساب</span> 💬
+  </button>
+</div>
+
+<div class="modal" id="videoModal" onclick="if(event.target===this)closeVideo()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeVideo()">✕</button>
+    <iframe class="video-frame" id="ytFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <div style="padding:12px;">
+      <div style="font-weight:800; font-size:14px; margin-bottom:4px;">جولة داخل المطبخ وتحضير الطاكوس</div>
+      <div style="font-size:12px; color:#6b7280;">جودة طازجة يومياً • التوصيل لجميع أحياء أولاد تايمة</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qrModal" onclick="if(event.target===this)closeQR()">
+  <div class="modal-card qr-box">
+    <button class="modal-close" onclick="closeQR()">✕</button>
+    <div style="font-weight:900; font-size:16px; color:var(--primary);">واو كافيه وسناك • WAW</div>
+    <div style="font-size:12px; color:var(--muted); margin-top:2px;">امسح الكود لتصفح المنيو والطلب مباشرة</div>
+    <img id="qrImg" src="" alt="QR Code">
+    <div style="font-size:11px; color:#374151; font-weight:700;">TiqaPro Digital • المعقول ديجيتال | +212 600 044 893</div>
+  </div>
+</div>
+
+<script>
+const SHOP_PHONE = "212600044893";
+const VIDEO_ID = "dQw4w9WgXcQ";
+
+const PRODUCTS = [
+  {
+    id: 1,
+    cat: "tacos",
+    tagAr: "الأكثر طلباً",
+    tagFr: "Top Vente",
+    nameAr: "طاكوس ميكست ملكي (L)",
+    nameFr: "Tacos Mixte Royal (L)",
+    descAr: "دجاج متبل، كفتة مشوية، صلصة الجبن المنزلية، وبطاطس مقرمشة.",
+    descFr: "Poulet mariné, viande hachée, sauce fromagère maison, frites.",
+    price: 35,
+    img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=75"
+  },
+  {
+    id: 2,
+    cat: "tacos",
+    tagAr: "جديد",
+    tagFr: "Nouveau",
+    nameAr: "طاكوس كوردون بلو غراتيني",
+    nameFr: "Tacos Cordon Bleu Gratiné",
+    descAr: "كوردون بلو مقرمش مع طبقة جبن موزاريلا ذائب في الفرن.",
+    descFr: "Cordon bleu croustillant gratiné à la mozzarella au four.",
+    price: 40,
+    img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=500&q=75"
+  },
+  {
+    id: 3,
+    cat: "pizza",
+    tagAr: "عائلي",
+    tagFr: "Familiale",
+    nameAr: "بيتزا فواكه البحر سبيسيال",
+    nameFr: "Pizza Fruits de Mer Spéciale",
+    descAr: "كروفيت، كلامار طري، صلصة طماطم إيطالية، وجبن موزاريلا.",
+    descFr: "Crevettes, calamars frais, sauce tomate italienne, mozzarella.",
+    price: 45,
+    img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75"
+  },
+  {
+    id: 4,
+    cat: "pizza",
+    tagAr: "-15%",
+    tagFr: "-15%",
+    nameAr: "بيتزا 4 أجبان واللحم المفروم",
+    nameFr: "Pizza 4 Fromages & Viande",
+    descAr: "موزاريلا، إيدام، روكفور، بارميزان مع كفتة متبلة وزيتون أسود.",
+    descFr: "Mozzarella, Edam, Roquefort, Parmesan, viande hachée.",
+    price: 38,
+    img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=75"
+  },
+  {
+    id: 5,
+    cat: "burger",
+    tagAr: "دبل",
+    tagFr: "Double",
+    nameAr: "دبل تشيز برجر + بطاطس",
+    nameFr: "Double Cheese Burger + Frites",
+    descAr: "قطعتا لحم بقري طري، جبن شيدر مزدوج، صوص برجر وبطاطس.",
+    descFr: "Double steak bœuf frais, double cheddar, sauce burger, frites.",
+    price: 32,
+    img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75"
+  },
+  {
+    id: 6,
+    cat: "burger",
+    tagAr: "سريع",
+    tagFr: "Express",
+    nameAr: "بانيني دجاج مدخن والجبن",
+    nameFr: "Panini Poulet Fumé & Fromage",
+    descAr: "خبز بانيني محمص، شرائح ديك رومي مدخن، جبن، وبطاطس.",
+    descFr: "Pain panini grillé, dinde fumée, fromage fondant et frites.",
+    price: 22,
+    img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=75"
+  },
+  {
+    id: 7,
+    cat: "drinks",
+    tagAr: "طبيعي 100%",
+    tagFr: "100% Naturel",
+    nameAr: "عصير أفوكادو بالمكسرات",
+    nameFr: "Jus Avocat Fruits Secs",
+    descAr: "أفوكادو طازج مع اللوز، الكركاع، التمر، وعسل حر طبيعي.",
+    descFr: "Avocat frais aux amandes, noix, dattes et miel pur.",
+    price: 18,
+    img: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=500&q=75"
+  },
+  {
+    id: 8,
+    cat: "drinks",
+    tagAr: "إيطالي",
+    tagFr: "Italien",
+    nameAr: "قهوة إسبريسو / كابتشينو",
+    nameFr: "Café Espresso / Cappuccino",
+    descAr: "حبوب قهوة محمصة فاخرة مع رغوة حليب كريمية.",
+    descFr: "Grains de café torréfiés premium avec mousse de lait.",
+    price: 10,
+    img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=75"
+  }
+];
+
+let lang = "ar";
+let currentCat = "all";
+let cart = {};
+
+function renderProducts() {
+  const grid = document.getElementById("productsGrid");
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = PRODUCTS.filter(p => {
+    const matchCat = currentCat === "all" || p.cat === currentCat;
+    const title = (lang === "ar" ? p.nameAr : p.nameFr).toLowerCase();
+    const desc = (lang === "ar" ? p.descAr : p.descFr).toLowerCase();
+    return matchCat && (title.includes(q) || desc.includes(q));
+  });
+
+  grid.innerHTML = filtered.map(p => {
+    const qty = cart[p.id] || 0;
+    const name = lang === "ar" ? p.nameAr : p.nameFr;
+    const desc = lang === "ar" ? p.descAr : p.descFr;
+    const tag = lang === "ar" ? p.tagAr : p.tagFr;
+    return `
+      <article class="product-card">
+        <div class="img-box" onclick="updateQty(${p.id}, 1)">
+          <span class="badge-tag">${tag}</span>
+          <img src="${p.img}" alt="${name}" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="prod-title">${name}</h3>
+            <p class="prod-desc">${desc}</p>
+          </div>
+          <div class="price-row">
+            <span class="price">${p.price} DH</span>
+            <div class="qty-ctrl">
+              ${qty > 0 ? `<button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button><span class="qty-val">${qty}</span>` : ""}
+              <button class="qty-btn plus" onclick="updateQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function updateQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  renderProducts();
+  updateCartBar();
+}
+
+function updateCartBar() {
+  let totalItems = 0;
+  let totalPrice = 0;
+  for (const [id, qty] of Object.entries(cart)) {
+    const prod = PRODUCTS.find(p => p.id == id);
+    if (prod) {
+      totalItems += qty;
+      totalPrice += prod.price * qty;
+    }
+  }
+  document.getElementById("cartTotal").textContent = totalPrice + " DH";
+  if (lang === "ar") {
+    document.getElementById("cartStatus").textContent = totalItems > 0 ? `تم اختيار ${totalItems} وجبات` : "السلة فارغة • أضف وجباتك";
+  } else {
+    document.getElementById("cartStatus").textContent = totalItems > 0 ? `${totalItems} article(s) sélectionné(s)` : "Panier vide • Ajoutez vos plats";
+  }
+}
+
+function setCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderProducts();
+}
+
+function toggleLang() {
+  lang = lang === "ar" ? "fr" : "ar";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("langBtn").textContent = lang === "ar" ? "FR" : "AR";
+  document.getElementById("shopName").textContent = lang === "ar" ? "واو كافيه وسناك" : "WAW Café & Snack";
+  document.getElementById("shopSub").textContent = lang === "ar" ? "شارع محمد الخامس • أولاد تايمة" : "Av. Mohammed V • Oulad Teima";
+  document.getElementById("vidBtnTxt").textContent = lang === "ar" ? "فيديو" : "Vidéo";
+  document.getElementById("searchInput").placeholder = lang === "ar" ? "ابحث في المنيو: طاكوس، بيتزا، برجر، عصير..." : "Rechercher: Tacos, Pizza, Burger, Jus...";
+  document.getElementById("waBtnTxt").textContent = lang === "ar" ? "أرسل الطلب واتساب" : "Commander WhatsApp";
+  document.getElementById("hoursTitle").textContent = lang === "ar" ? "🕒 أوقات الخدمة" : "🕒 Horaires d'ouverture";
+  document.getElementById("hoursVal").textContent = lang === "ar" ? "يومياً: 11:00 صباحاً إلى 01:00 ليلاً" : "Tous les jours: 11h00 à 01h00";
+  document.getElementById("gpsTitle").textContent = lang === "ar" ? "📍 موقع المقهى GPS" : "📍 Localisation GPS";
+  document.getElementById("gpsLink").textContent = lang === "ar" ? "افتح الخريطة للوصول ↗" : "Ouvrir sur Google Maps ↗";
+
+  const catLabelsAr = ["الكل (8)", "🌯 طاكوس", "🍕 بيتزا", "🍔 برجر وبانيني", "🍹 عصائر وقهوة"];
+  const catLabelsFr = ["Tout (8)", "🌯 Tacos", "🍕 Pizza", "🍔 Burger & Panini", "🍹 Jus & Café"];
+  document.querySelectorAll(".cat-btn").forEach((b, i) => {
+    b.textContent = lang === "ar" ? catLabelsAr[i] : catLabelsFr[i];
+  });
+
+  renderProducts();
+  updateCartBar();
+}
+
+function sendWhatsApp() {
+  const entries = Object.entries(cart);
+  if (entries.length === 0) {
+    alert(lang === "ar" ? "المرجو إضافة وجبة واحدة على الأقل للسلة أولاً." : "Veuillez ajouter au moins un article au panier.");
+    return;
+  }
+  const mode = document.getElementById("orderType").selectedOptions[0].text;
+  const detail = document.getElementById("orderDetail").value.trim() || (lang === "ar" ? "غير محدد" : "Non précisé");
+  let lines = [lang === "ar" ? "*طلب جديد من المنيو الرقمي (WAW):*" : "*Nouvelle commande Menu QR (WAW):*"];
+  let total = 0;
+  entries.forEach(([id, qty]) => {
+    const p = PRODUCTS.find(x => x.id == id);
+    if (p) {
+      const sub = p.price * qty;
+      total += sub;
+      lines.push(`• ${qty}x ${lang === "ar" ? p.nameAr : p.nameFr} = ${sub} DH`);
+    }
+  });
+  lines.push(`
+*المجموع / Total:* ${total} DH`);
+  lines.push(`*نوع الطلب:* ${mode}`);
+  lines.push(`*العنوان / الطاولة:* ${detail}`);
+  window.open(`https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+}
+
+function openVideo() {
+  document.getElementById("ytFrame").src = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
+  document.getElementById("videoModal").classList.add("open");
+}
+function closeVideo() {
+  document.getElementById("ytFrame").src = "";
+  document.getElementById("videoModal").classList.remove("open");
+}
+
+function openQR() {
+  const url = window.location.origin + window.location.pathname;
+  document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}`;
+  document.getElementById("qrModal").classList.add("open");
+}
+function closeQR() {
+  document.getElementById("qrModal").classList.remove("open");
+}
+
+renderProducts();
+updateCartBar();
+if (new URLSearchParams(window.location.search).get("card") === "1") {
+  openQR();
+}
+</script>
+</body>
+</html>
