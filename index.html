@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>واو كافيه وسناك | المنيو الرقمي والتوصيل السريع - أولاد تايمة</title>
+<style>
+  :root {
+    --primary: #991b1b;
+    --primary-dark: #7f1d1d;
+    --accent: #f59e0b;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --wa: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.35; padding-bottom: 72px; }
+  .top-bar { background: #111827; color: #fff; font-size: 11px; padding: 5px 8px; text-align: center; font-weight: 700; border-bottom: 2px solid var(--accent); }
+  header { background: var(--card); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .nav-top { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; gap: 6px; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #dc2626); color: #fff; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; border: 1.5px solid var(--accent); flex-shrink: 0; }
+  .brand-info h1 { font-size: 14px; font-weight: 900; color: var(--primary); line-height: 1.15; display: flex; align-items: center; gap: 5px; }
+  .live-dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; display: inline-block; }
+  .brand-info span { font-size: 10px; color: var(--muted); display: block; }
+  .nav-actions { display: flex; gap: 5px; }
+  .btn-pill { border: 1px solid var(--border); background: #f8fafc; color: var(--text); padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .btn-vid-top { background: #fef2f2; color: var(--primary); border-color: #fecaca; }
+  .search-wrap { padding: 0 10px 7px; display: flex; gap: 6px; }
+  .search-wrap input { flex: 1; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 12px; background: #f8fafc; outline: none; }
+  .tabs-wrap { background: var(--card); padding: 6px 10px; display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tab-btn { white-space: nowrap; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: #f8fafc; font-size: 11px; font-weight: 800; color: var(--text); cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .container { max-width: 1100px; margin: 0 auto; padding: 7px; }
+  .mode-bar { background: #fffbeb; border: 1px solid #fde68a; border-radius: 7px; padding: 6px 8px; margin-bottom: 7px; display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+  .mode-bar select, .mode-bar input { padding: 5px 7px; border: 1px solid #fcd34d; border-radius: 5px; font-size: 11px; background: #fff; font-weight: 700; }
+  /* Dense 2-Column Mobile / 4-Column Desktop Grid */
+  .dense-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  @media (min-width: 768px) { .dense-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+  .m-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .m-media { height: 122px; position: relative; overflow: hidden; background: #e5e7eb; cursor: pointer; }
+  .m-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge-tag { position: absolute; top: 5px; inset-inline-start: 5px; background: var(--primary); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px; }
+  .badge-vid { position: absolute; bottom: 5px; inset-inline-end: 5px; background: rgba(17,24,39,0.82); color: #fbbf24; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 4px; display: flex; align-items: center; gap: 3px; }
+  .m-body { padding: 7px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .m-title { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 3px; }
+  .m-desc { font-size: 9.8px; color: var(--muted); margin-bottom: 6px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .m-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 5px; border-top: 1px dashed #e5e7eb; }
+  .m-price { font-size: 13.5px; font-weight: 900; color: var(--primary); }
+  .qty-ctrl { display: flex; align-items: center; gap: 5px; background: #f3f4f6; padding: 2px 4px; border-radius: 6px; border: 1px solid #e5e7eb; }
+  .qty-btn { width: 22px; height: 22px; border: none; border-radius: 4px; background: var(--primary); color: #fff; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .qty-btn.minus { background: #6b7280; }
+  .qty-val { font-size: 11.5px; font-weight: 800; min-width: 14px; text-align: center; }
+  .info-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .info-card { background: var(--card); border: 1px solid var(--border); border-radius: 7px; padding: 8px; font-size: 11px; }
+  .info-card b { display: block; color: var(--primary); margin-bottom: 2px; }
+  footer { background: #111827; color: #cbd5e1; text-align: center; padding: 14px 10px; margin-top: 12px; font-size: 11px; }
+  footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+  /* Fixed Smart Cart Bar */
+  .cart-bar { position: fixed; bottom: 0; inset-inline: 0; background: #111827; color: #fff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 99; border-top: 2px solid var(--accent); }
+  .cart-info { display: flex; flex-direction: column; }
+  .cart-info span { font-size: 10px; color: #9ca3af; }
+  .cart-info b { font-size: 15px; color: #fbbf24; }
+  .btn-checkout { background: var(--wa); color: #fff; border: none; padding: 9px 14px; border-radius: 7px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+  /* Modals (Video, Image, QR) */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 999; align-items: center; justify-content: center; padding: 14px; }
+  .modal-box { background: #fff; border-radius: 12px; max-width: 400px; width: 100%; overflow: hidden; }
+  .video-frame { position: relative; padding-bottom: 135%; height: 0; background: #000; }
+  .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .qr-card { background: #fff; border-radius: 14px; max-width: 330px; width: 100%; padding: 18px; text-align: center; border-top: 5px solid var(--primary); }
+</style>
+</head>
+<body>
+
+<div class="top-bar" data-ar="🛵 توصيل سريع لأحياء أولاد تايمة مجاناً ابتداءً من 50 DH • طازج وساخن" data-fr="🛵 Livraison Rapide GRATUITE à Oulad Teima dès 50 DH • Chaud & Frais">
+  🛵 توصيل سريع لأحياء أولاد تايمة مجاناً ابتداءً من 50 DH • طازج وساخن
+</div>
+
+<header>
+  <div class="nav-top">
+    <div class="brand">
+      <div class="brand-logo">WAW</div>
+      <div class="brand-info">
+        <h1><span class="live-dot"></span> <span data-ar="واو كافيه وسناك" data-fr="WAW Café & Snack">واو كافيه وسناك</span></h1>
+        <span data-ar="شارع محمد الخامس • أولاد تايمة" data-fr="Av. Mohammed V • Oulad Teima">شارع محمد الخامس • أولاد تايمة</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-pill btn-vid-top" onclick="openVideo('dQw4w9WgXcQ', 'جولة داخل مطبخ واو سناك')">▶ فيديو</button>
+      <button class="btn-pill" onclick="openQR()">QR</button>
+      <button class="btn-pill" id="langBtn" onclick="toggleLang()">FR</button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" onkeyup="renderMenu()" placeholder="ابحث في المنيو: طاكوس، بيتزا، برجر، عصير..." data-ar-ph="ابحث في المنيو: طاكوس، بيتزا، برجر، عصير..." data-fr-ph="Rechercher : Tacos, Pizza, Burger, Jus...">
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="setCat('all', this)" data-ar="الكل (8)" data-fr="Tout (8)">الكل (8)</button>
+  <button class="tab-btn" onclick="setCat('tacos', this)" data-ar="🌯 طاكوس" data-fr="🌯 Tacos">🌯 طاكوس</button>
+  <button class="tab-btn" onclick="setCat('pizza', this)" data-ar="🍕 بيتزا" data-fr="🍕 Pizza">🍕 بيتزا</button>
+  <button class="tab-btn" onclick="setCat('burger', this)" data-ar="🍔 برجر وبانيني" data-fr="🍔 Burger & Panini">🍔 برجر وبانيني</button>
+  <button class="tab-btn" onclick="setCat('drinks', this)" data-ar="🍹 عصائر وقهوة" data-fr="🍹 Jus & Café">🍹 عصائر وقهوة</button>
+</div>
+
+<div class="container">
+  <!-- Order Mode Selector -->
+  <div class="mode-bar">
+    <select id="orderMode" onchange="toggleModeInput()">
+      <option value="توصيل للمنزل (Livraison)" data-ar="🛵 توصيل للمنزل" data-fr="🛵 Livraison Domicile">🛵 توصيل للمنزل</option>
+      <option value="داخل المقهى - طاولة (Sur Place)" data-ar="🪑 طلب من الطاولة" data-fr="🪑 Sur Place (Table)">🪑 طلب من الطاولة</option>
+      <option value="استلام من المحل (Emporter)" data-ar="🛍️ استلام من المحل" data-fr="🛍️ À Emporter">🛍️ استلام من المحل</option>
+    </select>
+    <input type="text" id="modeDetail" placeholder="الحي / العنوان (مثلاً: الشنينات)" data-ar-ph="الحي / العنوان (مثلاً: الشنينات)" data-fr-ph="Quartier / Adresse (ex: Cheninate)">
+  </div>
+
+  <!-- Dynamic Products Grid -->
+  <div class="dense-grid" id="menuGrid"></div>
+
+  <!-- Info Cards -->
+  <div class="info-strip">
+    <div class="info-card">
+      <b data-ar="🕒 أوقات الخدمة" data-fr="🕒 Horaires">🕒 أوقات الخدمة</b>
+      <span data-ar="يومياً: 11:00 صباحاً إلى 01:00 ليلاً" data-fr="Tous les jours : 11h00 à 01h00">يومياً: 11:00 صباحاً إلى 01:00 ليلاً</span>
+    </div>
+    <div class="info-card">
+      <b data-ar="📍 موقع المقهى GPS" data-fr="📍 Localisation GPS">📍 موقع المقهى GPS</b>
+      <a href="https://maps.google.com/?q=Oulad+Teima" target="_blank" style="color:var(--primary);font-weight:800;text-decoration:none;" data-ar="افتح الخريطة للوصول ↗" data-fr="Voir sur Maps ↗">افتح الخريطة للوصول ↗</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p style="margin-bottom:4px;font-weight:800;color:#fff;" data-ar="واو كافيه وسناك • أولاد تايمة" data-fr="WAW Café & Snack • Oulad Teima">واو كافيه وسناك • أولاد تايمة</p>
+  <p>TiqaPro Digital • المعقول ديجيتال | <a href="https://tiqapro.com" target="_blank">tiqapro.com</a> | +212 600 044 893</p>
+</footer>
+
+<!-- Smart Cart Bar -->
+<div class="cart-bar">
+  <div class="cart-info">
+    <span id="cartCount" data-ar="السلة فارغة • أضف وجباتك" data-fr="Panier vide • Ajoutez vos plats">السلة فارغة • أضف وجباتك</span>
+    <b id="cartTotal">0 DH</b>
+  </div>
+  <button class="btn-checkout" onclick="sendWhatsAppOrder()" data-ar="أرسل الطلب واتساب 💬" data-fr="Commander WhatsApp 💬">أرسل الطلب واتساب 💬</button>
+</div>
+
+<!-- Video Modal (No YouTube distractions) -->
+<div id="videoModal" class="modal-bg" onclick="if(event.target===this) closeVideo()">
+  <div class="modal-box">
+    <div style="padding:8px 12px;background:#111827;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+      <b id="vidTitle" style="font-size:12px;">فيديو التحضير المباشر</b>
+      <button onclick="closeVideo()" style="background:#dc2626;color:#fff;border:none;padding:3px 9px;border-radius:4px;font-weight:800;cursor:pointer;">✕</button>
+    </div>
+    <div class="video-frame" id="vidContainer"></div>
+  </div>
+</div>
+
+<!-- QR Modal -->
+<div id="qrView" class="modal-bg" onclick="if(event.target===this) closeQR()">
+  <div class="qr-card">
+    <h3 style="color:var(--primary);font-size:15px;font-weight:900;">واو كافيه وسناك • المنيو الرقمي</h3>
+    <p style="font-size:11px;color:var(--muted);margin-top:2px;">امسح الرمز من طاولتك للطلب الفوري</p>
+    <div style="margin:12px auto;width:160px;height:160px;border:2px solid var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="135" height="135" viewBox="0 0 100 100" fill="#111827">
+        <rect x="10" y="10" width="25" height="25" fill="none" stroke="#111827" stroke-width="5"/><rect x="17" y="17" width="11" height="11"/>
+        <rect x="65" y="10" width="25" height="25" fill="none" stroke="#111827" stroke-width="5"/><rect x="72" y="17" width="11" height="11"/>
+        <rect x="10" y="65" width="25" height="25" fill="none" stroke="#111827" stroke-width="5"/><rect x="17" y="72" width="11" height="11"/>
+        <rect x="44" y="12" width="6" height="18"/><rect x="54" y="16" width="6" height="14"/><rect x="12" y="44" width="20" height="6"/><rect x="38" y="42" width="12" height="12"/><rect x="56" y="44" width="14" height="6"/><rect x="76" y="42" width="12" height="14"/><rect x="44" y="62" width="8" height="20"/><rect x="60" y="66" width="12" height="12"/><rect x="78" y="65" width="10" height="23"/>
+      </svg>
+    </div>
+    <p style="font-size:11px;font-weight:800;color:var(--primary);margin-bottom:10px;">waw-cafe.tiqapro.com</p>
+    <button onclick="closeQR()" style="width:100%;padding:8px;background:var(--primary);color:#fff;border:none;border-radius:6px;font-weight:800;">إغلاق</button>
+    <div style="margin-top:8px;font-size:10px;color:var(--muted);">TiqaPro Digital • المعقول ديجيتال | tiqapro.com</div>
+  </div>
+</div>
+
+<script>
+  const WA_NUM = '212600044893';
+  let curLang = 'ar';
+  let curCat = 'all';
+  const cart = {};
+
+  // =========================================================================
+  // مصفوفة البيانات السهلة التعديل (أضف أو عدل أي وجبة وصورتها هنا فقط)
+  // =========================================================================
+  const PRODUCTS = [
+    {
+      id: 't1', cat: 'tacos', price: 32, tagAr: 'الأكثر طلباً', tagFr: 'Top Vente',
+      nameAr: 'طاكوس ميكست ملكي XL', nameFr: 'Tacos Mixte Royal XL',
+      descAr: 'دجاج متبل + كفتة + صوص الجبن الذائب + فريت مقرمش', descFr: 'Poulet mariné + Viande hachée + Sauce fromagère + Frites',
+      img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80',
+      videoId: 'dQw4w9WgXcQ'
+    },
+    {
+      id: 't2', cat: 'tacos', price: 38, tagAr: 'غراتيني', tagFr: 'Gratiné',
+      nameAr: 'طاكوس كوردون بلو غراتيني', nameFr: 'Tacos Cordon Bleu Gratiné',
+      descAr: 'كوردون بلو مقرمش مع طبقة موتزاريلا محمرة بالفرن', descFr: 'Cordon bleu croustillant gratiné à la mozzarella',
+      img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80',
+      videoId: ''
+    },
+    {
+      id: 'p1', cat: 'pizza', price: 45, tagAr: 'عائلية', tagFr: 'Familiale',
+      nameAr: 'بيتزا فواكه البحر 33cm', nameFr: 'Pizza Fruits de Mer 33cm',
+      descAr: 'كروفيت، كالامار، صوص طماطم إيطالية وجبن موتزاريلا', descFr: 'Crevettes, calamars, sauce tomate maison & mozzarella',
+      img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80',
+      videoId: 'dQw4w9WgXcQ'
+    },
+    {
+      id: 'p2', cat: 'pizza', price: 35, tagAr: 'كلاسيك', tagFr: 'Classique',
+      nameAr: 'بيتزا كفتة وبيبروني', nameFr: 'Pizza Viande Hachée',
+      descAr: 'كفتة بلدية، فلفل مشوي، زيتون أسود وأوريغانو', descFr: 'Viande hachée, poivrons grillés, olives noires & origan',
+      img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80',
+      videoId: ''
+    },
+    {
+      id: 'b1', cat: 'burger', price: 30, tagAr: 'جديد', tagFr: 'Nouveau',
+      nameAr: 'دبل تشيز برجر + فريت', nameFr: 'Double Cheese Burger + Frites',
+      descAr: 'شريحتين لحم مشوي + جبن شيدر + صوص بيج الخاص', descFr: 'Double steak grillé + Cheddar + Sauce maison + Frites',
+      img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+      videoId: ''
+    },
+    {
+      id: 'b2', cat: 'burger', price: 24, tagAr: 'سريع', tagFr: 'Express',
+      nameAr: 'بانيني شوارما دجاج', nameFr: 'Panini Shawarma Poulet',
+      descAr: 'شرائح شوارما متبلة + جبن إيمنتال + بطاطس مقلية', descFr: 'Émincé shawarma + Emmental + Frites croustillantes',
+      img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
+      videoId: ''
+    },
+    {
+      id: 'd1', cat: 'drinks', price: 18, tagAr: 'طازج', tagFr: 'Frais',
+      nameAr: 'عصير أفوكادو بالفواكه الجافة', nameFr: 'Jus Avocat Fruits Secs',
+      descAr: 'أفوكادو طازج، لوز، كركاع، تمر وعسل حر', descFr: 'Avocat frais, amandes, noix, dattes & miel pur',
+      img: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=600&q=80',
+      videoId: ''
+    },
+    {
+      id: 'd2', cat: 'drinks', price: 14, tagAr: 'مذاق أصيل', tagFr: 'Authentique',
+      nameAr: 'كابتشينو إيطالي كريمي', nameFr: 'Cappuccino Italien',
+      descAr: 'حبوب بن محمصة طازجة مع رغوة حليب غنية', descFr: 'Grains torréfiés frais avec mousse de lait onctueuse',
+      img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80',
+      videoId: ''
+    }
+  ];
+
+  function renderMenu() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML = '';
+
+    PRODUCTS.forEach(p => {
+      const name = curLang === 'ar' ? p.nameAr : p.nameFr;
+      const desc = curLang === 'ar' ? p.descAr : p.descFr;
+      const tag = curLang === 'ar' ? p.tagAr : p.tagFr;
+      if (curCat !== 'all' && p.cat !== curCat) return;
+      if (q && !name.toLowerCase().includes(q) && !desc.toLowerCase().includes(q)) return;
+
+      const qty = cart[p.id] || 0;
+      const vidBadge = p.videoId ? `<span class="badge-vid" onclick="event.stopPropagation(); openVideo('${p.videoId}', '${name}')">▶ فيديو</span>` : '';
+
+      grid.innerHTML += `
+        <div class="m-card">
+          <div class="m-media" onclick="${p.videoId ? `openVideo('${p.videoId}', '${name}')` : ''}">
+            <span class="badge-tag">${tag}</span>
+            ${vidBadge}
+            <img src="${p.img}" alt="${name}" loading="lazy">
+          </div>
+          <div class="m-body">
+            <div>
+              <div class="m-title">${name}</div>
+              <div class="m-desc">${desc}</div>
+            </div>
+            <div class="m-foot">
+              <span class="m-price">${p.price} DH</span>
+              <div class="qty-ctrl">
+                <button class="qty-btn minus" onclick="updateQty('${p.id}', -1)">-</button>
+                <span class="qty-val">${qty}</span>
+                <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function updateQty(id, delta) {
+    cart[id] = Math.max(0, (cart[id] || 0) + delta);
+    if (cart[id] === 0) delete cart[id];
+    renderMenu();
+    updateCartBar();
+  }
+
+  function updateCartBar() {
+    let count = 0, total = 0;
+    for (const id in cart) {
+      const item = PRODUCTS.find(x => x.id === id);
+      if (item) {
+        count += cart[id];
+        total += item.price * cart[id];
+      }
+    }
+    const countEl = document.getElementById('cartCount');
+    if (count === 0) {
+      countEl.textContent = curLang === 'ar' ? 'السلة فارغة • أضف وجباتك' : 'Panier vide • Ajoutez vos plats';
+    } else {
+      countEl.textContent = curLang === 'ar' ? `${count} وجبات مختارة في السلة` : `${count} article(s) sélectionné(s)`;
+    }
+    document.getElementById('cartTotal').textContent = total + ' DH';
+  }
+
+  function setCat(cat, btn) {
+    curCat = cat;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu();
+  }
+
+  function toggleModeInput() {
+    const val = document.getElementById('orderMode').value;
+    const inp = document.getElementById('modeDetail');
+    if (val.includes('طاولة')) {
+      inp.placeholder = curLang === 'ar' ? 'أدخل رقم الطاولة (مثلاً: طاولة 5)' : 'Numéro de table (ex: Table 5)';
+    } else if (val.includes('استلام')) {
+      inp.placeholder = curLang === 'ar' ? 'الاسم أو وقت الوصول' : 'Votre nom ou heure';
+    } else {
+      inp.placeholder = curLang === 'ar' ? 'الحي / العنوان (مثلاً: الشنينات)' : 'Quartier / Adresse (ex: Cheninate)';
+    }
+  }
+
+  function sendWhatsAppOrder() {
+    const keys = Object.keys(cart);
+    if (keys.length === 0) {
+      alert(curLang === 'ar' ? 'المرجو اختيار وجبة واحدة على الأقل (+) قبل إرسال الطلب.' : 'Veuillez ajouter au moins un article (+).');
+      return;
+    }
+    let lines = [];
+    let total = 0;
+    keys.forEach(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      const sub = p.price * cart[id];
+      total += sub;
+      lines.push(`• ${cart[id]}x ${p.nameAr} (${sub} DH)`);
+    });
+    const mode = document.getElementById('orderMode').value;
+    const detail = document.getElementById('modeDetail').value || 'غير محدد';
+    const msg = `السلام عليكم واو كافيه وسناك، بغيت نطلب:
+
+${lines.join('
+')}
+
+💰 *المجموع: ${total} DH*
+📍 *الطريقة:* ${mode}
+🏠 *التفاصيل/الطاولة:* ${detail}`;
+    window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function toggleLang() {
+    curLang = curLang === 'ar' ? 'fr' : 'ar';
+    document.documentElement.lang = curLang;
+    document.documentElement.dir = curLang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = curLang === 'ar' ? 'FR' : 'عربي';
+    document.querySelectorAll('[data-ar]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + curLang);
+    });
+    document.querySelectorAll('[data-ar-ph]').forEach(el => {
+      el.placeholder = el.getAttribute('data-' + curLang + '-ph');
+    });
+    renderMenu();
+    updateCartBar();
+  }
+
+  function openVideo(vidId, title) {
+    document.getElementById('vidTitle').textContent = title;
+    document.getElementById('vidContainer').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vidId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    document.getElementById('videoModal').style.display = 'flex';
+  }
+  function closeVideo() {
+    document.getElementById('videoModal').style.display = 'none';
+    document.getElementById('vidContainer').innerHTML = '';
+  }
+
+  function openQR() { document.getElementById('qrView').style.display = 'flex'; }
+  function closeQR() { document.getElementById('qrView').style.display = 'none'; }
+
+  renderMenu();
+  if (new URLSearchParams(window.location.search).get('card') === '1') { openQR(); }
+</script>
+</body>
+</html>
